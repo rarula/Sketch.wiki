@@ -1,5 +1,5 @@
 ## [`#sketch:on_open`](data/sketch/tags/functions/on_open.json)
-プレイヤーがメニューを開いたときに呼び出されます
+プレイヤーが登録済みのチェスト付きトロッコを開いたときに呼び出されます
 
 ## [`#sketch:on_close`](data/sketch/tags/functions/on_close.json)
 プレイヤーがメニューを閉じたときに呼び出されます
