@@ -1,13 +1,13 @@
-## [`#sketch:on_open`](data/sketch/tags/functions/on_open.json)
+## [`#sketch:on_open`](https://github.com/raruData/Sketch/blob/main/data/sketch/tags/functions/on_open.json)
 プレイヤーが登録済みのチェスト付きトロッコを開いたときに呼び出されます
 
-## [`#sketch:on_close`](data/sketch/tags/functions/on_close.json)
+## [`#sketch:on_close`](https://github.com/raruData/Sketch/blob/main/data/sketch/tags/functions/on_close.json)
 プレイヤーがメニューを閉じたときに呼び出されます
 | 出力 | 型 | 説明 |
 | :- | :- | :- |
 | storage sketch: out.otherItems | Item[] | 閉じた後のメニューに含まれる外部のアイテムのリスト |
 
-## [`#sketch:on_select`](data/sketch/tags/functions/on_select.json)
+## [`#sketch:on_select`](https://github.com/raruData/Sketch/blob/main/data/sketch/tags/functions/on_select.json)
 プレイヤーがボタンを選択したときに呼び出されます
 | 出力 | 型 | 説明 |
 | :- | :- | :- |
