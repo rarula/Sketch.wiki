@@ -1,5 +1,5 @@
 ## [`sketch:api/create`](data/sketch/functions/api/create.mcfunction)
-配置されたアイテムからメニューを作成します
+設定したアイテムからメニューを作成します
 
 ```mcfunction
 function sketch:api/create
@@ -26,7 +26,7 @@ function sketch:api/register
 ```
 
 ## [`sketch:api/link`](data/sketch/functions/api/link.mcfunction)
-最後にインタラクトした、Sketchに登録されているチェスト付きトロッコと紐付けます  
+実行者が最後にインタラクトした、Sketchに登録されているチェスト付きトロッコと紐付けます  
 紐付けられたエンティティには `SketchTarget` タグが設定されます
 
 ```mcfunction
@@ -34,7 +34,7 @@ function sketch:api/link
 ```
 
 ## [`sketch:api/unlink`](data/sketch/functions/api/unlink.mcfunction)
-最後にインタラクトした、Sketchに登録されているチェスト付きトロッコとの紐付けを解除します  
+実行者が最後にインタラクトした、Sketchに登録されているチェスト付きトロッコとの紐付けを解除します  
 
 ```mcfunction
 function sketch:api/unlink
