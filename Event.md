@@ -1,0 +1,17 @@
+## [`#sketch:on_open`](data/sketch/tags/functions/on_open.json)
+プレイヤーがメニューを開いたときに呼び出されます
+
+## [`#sketch:on_close`](data/sketch/tags/functions/on_close.json)
+プレイヤーがメニューを閉じたときに呼び出されます
+| 出力 | 型 | 説明 |
+| :- | :- | :- |
+| storage sketch: out.unknownItems | Item[] | 閉じた後のメニューに含まれる未知のアイテムのリスト |
+
+## [`#sketch:on_select`](data/sketch/tags/functions/on_select.json)
+プレイヤーがボタンを選択したときに呼び出されます
+| 出力 | 型 | 説明 |
+| :- | :- | :- |
+| storage sketch: out.id | any | 選択したボタンのid |
+| storage sketch: out.selectedItem | Item | 選択したアイテムのNBT |
+| storage sketch: out.unknownItems | Item[] | 選択後のメニューに含まれる未知のアイテムのリスト |
+| storage sketch: out.selectionType | "CLICK" \| "DROP" | 選択の種類（クリックかドロップ） |
