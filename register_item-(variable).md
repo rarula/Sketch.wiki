@@ -15,6 +15,9 @@ function sketch:api/register_item/variable
 ```mcfunction
 data modify storage sketch: in.key set value "a"
 function sketch:api/register_item/variable
+```
+```mcfunction
+#> menu:load
 
 data modify storage sketch: in.key set value "c"
 data modify storage sketch: in.isGlobal set value true
