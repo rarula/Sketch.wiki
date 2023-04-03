@@ -20,6 +20,9 @@ function sketch:api/register_item/normal
 item replace block 10000 0 10000 container.0 with minecraft:apple
 data modify storage sketch: in.key set value "a"
 function sketch:api/register_item/normal
+```
+```mcfunction
+#> menu:load
 
 item replace block 10000 0 10000 container.0 with minecraft:cookie
 data modify storage sketch: in.key set value "c"
