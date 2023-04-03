@@ -10,10 +10,10 @@ function sketch:api/register_item/normal
 | :- | :- | :- |
 | 10000 0 10000 | container.0 | 登録するアイテム |
 
-| ストレージ | 型 | デフォルト | 説明 |
-| :- | :- | :- | :- |
-| sketch: in.key | string | - | 登録するアイテムのキー |
-| sketch: in.isGlobal | boolean | false | すべての場所から参照可能かどうか |
+| ストレージ | 型 | オプション | デフォルト値 | 説明 |
+| :- | :- | :- | :- | :- |
+| sketch: in.key | string | false | - | 登録するアイテムのキー |
+| sketch: in.isGlobal | boolean | true | false | すべての場所から参照可能かどうか |
 
 ### 例
 ```mcfunction
@@ -23,5 +23,6 @@ function sketch:api/register_item/normal
 
 item replace block 10000 0 10000 container.0 with minecraft:cookie
 data modify storage sketch: in.key set value "c"
+data modify storage sketch: in.isGlobal set value true
 function sketch:api/register_item/normal
 ```
