@@ -1,5 +1,12 @@
 - [[Home]]
-- English
-- Japanese
-  - API
-    - [[register_item (normal)]]
+- API
+  - [[register_item (normal)]]
+  - [[register_item (button)]]
+  - [[register_item (variable)]]
+  - [[unregister_item]]
+  - [[register_chest_minecart]]
+  - [[build (chest_minecart)]]
+  - [[build (ender_chest)]]
+  - [[build (auto)]]
+  - [[set_menu]]
+  - [[setup]]
