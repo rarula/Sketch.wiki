@@ -1,4 +1,4 @@
-variableを配置する時に呼び出されます
+チェスト付きトロッコにvariableを配置する時に呼び出されます
 
 配置するアイテムには、次のうちから一つのitem_modifierを適用する必要があります
 - sketch:register_item/normal
