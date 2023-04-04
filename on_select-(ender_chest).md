@@ -1,0 +1,30 @@
+プレイヤーがエンダーチェストのメニューでアイテムを選択した時に呼び出されます
+
+### 戻り値
+| ストレージ | 型 | 説明 |
+| :- | :- | :- |
+| sketch: callback.id | any | 選択されたメニューの識別子 |
+| sketch: callback.listener | any | 選択されたボタンのイベントリスナー |
+| sketch: callback.selectedItem | Item | 選択されたボタンのNBT |
+| sketch: callback.selectionType | "CLICK" \| "DROP" | 選択の種類 |
+| sketch: callback.otherItems | Item[] | エンダーチェストに入れられている通常のアイテムのリスト |
+
+### 実行コンテキスト
+| as | at |
+| :- | :- |
+| アイテムを選択したプレイヤー | アイテムを選択したプレイヤー |
+
+### 例
+```jsonc
+// #> #sketch:handler/on_select/ender_chest
+{
+    "values": [
+        "menu_manager:handler/on_select"
+    ]
+}
+```
+```mcfunction
+#> menu_manager:handler/on_select
+
+say on_select
+```
