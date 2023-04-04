@@ -1,0 +1,26 @@
+メニューを設定する時に呼び出されます
+
+### 戻り値
+| ストレージ | 型 | 説明 |
+| :- | :- | :- |
+| sketch: callback.id | any | 設定するメニューの識別子 |
+
+### 実行コンテキスト
+| as | at |
+| :- | :- |
+| エンダーチェストを開いているプレイヤー | エンダーチェストを開いているプレイヤー |
+
+### 例
+```jsonc
+// #> #sketch:set_menu/ender_chest
+{
+    "values": [
+        "menu_manager:set_menu"
+    ]
+}
+```
+```mcfunction
+#> menu_manager:set_menu
+
+execute if data storage sketch: callback{id:...} run ...
+```
