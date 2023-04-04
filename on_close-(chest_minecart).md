@@ -7,7 +7,7 @@
 
 | ストレージ | 型 | 説明 |
 | :- | :- | :- |
-| sketch: callback.otherItems | Item[] | チェスト付きトロッコに入れられている通常のアイテムのリスト |
+| sketch: callback.otherItems | Item[] | チェスト付きトロッコに入っている通常のアイテムのリスト |
 
 ### 実行コンテキスト
 | as | at |
