@@ -1,0 +1,125 @@
+# 概要
+## Sketch とは？
+Sketch は、インベントリメニューを簡単に構築するための mcfunction フレームワークです。  
+インベントリメニューは、Sketch から提供されるAPIやイベントから構築することができます。
+
+## 準備
+はじめに、メニューを作成するための準備をしましょう。
+```mcfunction
+#> menu:init
+
+execute in minecraft:overworld run function sketch:api/setup
+```
+
+[`sketch:api/setup`](https://github.com/rarula/Sketch/wiki/setup) は、実行地点のディメンションで Sketch を正常に動作させるためのセットアップを行う関数です。
+
+## メニューを作る
+準備が完了したので、簡単なメニューを作成してみましょう。
+
+```mcfunction
+#> menu:main/
+
+item replace block 10000 0 10000 container.0 with minecraft:gray_stained_glass_pane{display:{Name:'""'}}
+data modify storage sketch: in.key set value "f"
+function sketch:api/register_item/button
+
+data modify storage sketch: in.contents append value [f, f, f, f, f, f, f, f, f]
+data modify storage sketch: in.contents append value [f, -, -, -, -, -, -, -, f]
+data modify storage sketch: in.contents append value [f, f, f, f, f, f, f, f, f]
+
+data modify storage sketch: in.id set value "main"
+function sketch:api/build/auto
+```
+
+[`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29) は、アイテムをボタンとして登録する関数です。  
+この場合では、アイテムに `minecraft:gray_stained_glass_pane` 、アイテムのキーに `"f"` を指定しています。
+
+[`sketch:api/build/auto`](https://github.com/rarula/Sketch/wiki/build-%28auto%29) は、実行者のプレイヤーが開いている チェスト付きトロッコ・エンダーチェスト にメニューを作成する関数です。  
+この場合では、メニューのidに `"main"` を指定しています。
+
+メニューの内容を指定する際、Sketch では配列によってチェストを視覚的に表現することができます。  
+ここでは、先ほど登録したキー `"f"` と、未登録のキー `"-"` が指定されています。
+
+
+## すべての場所から参照できるアイテム
+このままではメニューを作ることができないので、未登録のキーを登録しましょう。  
+`#> menu:init` を、次の内容に更新します。
+
+```mcfunction
+#> menu:init
+
+execute in minecraft:overworld run function sketch:api/setup
+
+item replace block 10000 0 10000 container.0 with minecraft:air
+data modify storage sketch: in.key set value "-"
+data modify storage sketch: in.isGlobal set value true
+function sketch:api/register_item/normal
+```
+
+[`sketch:api/register_item/normal`](https://github.com/rarula/Sketch/wiki/register_item-%28normal%29) は、アイテムを通常のまま登録する関数です。  
+この場合では、アイテムに `minecraft:air` 、アイテムのキーに `"-"` を指定しています。
+
+すべてのメニューの作成に使われるような汎用的なアイテムには、`in.isGlobal` を指定することで、どの場所からでも参照することができます。  
+ここでは、`in.isGlobal` に `true` を指定しています。
+
+## メニューを再設定する動作を作る
+このままではメニューに変更があってもメニューが再設定されないので、メニューが再設定されるようにしましょう。
+
+```jsonc
+// #> #sketch:set_menu/chest_minecart
+{
+    "values": [
+        "menu_manager:set_menu"
+    ]
+}
+```
+```jsonc
+// #> #sketch:set_menu/ender_chest
+{
+    "values": [
+        "menu_manager:set_menu"
+    ]
+}
+```
+
+[`#sketch:set_menu/chest_minecart`](https://github.com/rarula/Sketch/wiki/set_menu-%28chest_minecart%29) は、チェスト付きトロッコにメニューを再設定する時に呼び出されるイベントです。  
+[`#sketch:set_menu/ender_chest`](https://github.com/rarula/Sketch/wiki/set_menu-%28ender_chest%29) は、エンダーチェストにメニューを再設定する時に呼び出されるイベントです。
+
+```mcfunction
+#> menu_manager:set_menu
+
+execute if data storage sketch: callback{id:"main"} run function menu:main/
+```
+
+再設定するメニューと同じidのメニューを作成するようにしておくことで、メニューに変更があった時に再設定されるようになります。
+
+## メニューを開いてみる
+メニューが完成したので、作ったメニューを開いてみましょう。
+
+```jsonc
+// #> #sketch:handler/on_open/chest_minecart
+{
+    "values": [
+        "menu_manager:handler/on_open"
+    ]
+}
+```
+```jsonc
+// #> #sketch:handler/on_open/ender_chest
+{
+    "values": [
+        "menu_manager:handler/on_open"
+    ]
+}
+```
+
+[`#sketch:handler/on_open/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_open-%28chest_minecart%29) は、プレイヤーがチェスト付きトロッコを開いた時に呼び出されるイベントです。  
+[`#sketch:handler/on_open/ender_chest`](https://github.com/rarula/Sketch/wiki/on_open-%28ender_chest%29) は、プレイヤーがエンダーチェストを開いた時に呼び出されるイベントです。
+
+```mcfunction
+#> menu_manager:handler/on_open
+
+function menu:main/
+```
+
+チェストを開いた時にメニューを作成することで、メニューを開くことができます。
