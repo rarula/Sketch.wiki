@@ -1,5 +1,5 @@
 - [概要](#概要)
-  - [Sketch とは？](#sketch-とは？)
+  - [Sketch とは？](#sketch-とは)
   - [準備](#準備)
   - [メニューを作る](#メニューを作る)
   - [すべての場所から参照できるアイテム](#すべての場所から参照できるアイテム)
@@ -43,13 +43,13 @@ function sketch:api/build/auto
 ```
 
 [`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29) は、アイテムをボタンとして登録する関数です。
-この場合では、アイテムに `minecraft:gray_stained_glass_pane` 、アイテムのキーに `"f"` を指定しています。
+この場合では、アイテムに `minecraft:gray_stained_glass_pane` アイテムのキーに `"f"` を指定しています。
 
 [`sketch:api/build/auto`](https://github.com/rarula/Sketch/wiki/build-%28auto%29) は、実行者のプレイヤーが開いている チェスト付きトロッコ・エンダーチェスト にメニューを作成する関数です。
 この場合では、メニューのidに `"main"` を指定しています。
 
 メニューの内容を指定する際、Sketch では配列によってチェストを視覚的に表現することができます。
-ここでは、先ほど登録したキー `"f"` と、未登録のキー `"-"` が指定されています。
+ここでは、先ほど登録したキー `"f"` と未登録のキー `"-"` が指定されています。
 
 ## すべての場所から参照できるアイテム
 このままではメニューが不完全なので、未登録のキーを登録しましょう。
@@ -67,9 +67,9 @@ function sketch:api/register_item/normal
 ```
 
 [`sketch:api/register_item/normal`](https://github.com/rarula/Sketch/wiki/register_item-%28normal%29) は、アイテムを通常のまま登録する関数です。
-この場合では、アイテムに `minecraft:air` 、アイテムのキーに `"-"` を指定しています。
+この場合では、アイテムに `minecraft:air` アイテムのキーに `"-"` を指定しています。
 
-すべてのメニューの作成に使われるような汎用的なアイテムには、`in.isGlobal` を指定することで、どの場所からでも参照することができます。
+すべてのメニューの作成に使われるような汎用的なアイテムには `in.isGlobal` を指定することで、どの場所からでも参照することができます。
 ここでは、`in.isGlobal` に `true` を指定しています。
 
 ## メニューを再設定する動作を作る
@@ -195,7 +195,7 @@ function sketch:api/build/auto
 execute if data storage sketch: callback{id:"main"} if data storage sketch: callback{listener:"frame"} run say select
 ```
 
-イベントの戻り値として、選択したボタンのイベントリスナーが返ってくるので、ボタンごとに選択時の動作を作ることができます。
+イベントの戻り値として選択したボタンのイベントリスナーが返ってくるので、ボタンごとに選択時の動作を作ることができます。
 
 ## ボタン選択時に別のメニューを表示する
 ボタンが選択された場合に、別のメニューを表示するようにしてみましょう。
