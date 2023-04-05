@@ -42,7 +42,7 @@ function sketch:api/build/auto
 
 
 ## すべての場所から参照できるアイテム
-このままではメニューを作ることができないので、未登録のキーを登録しましょう。  
+このままではメニューが不完全なので、未登録のキーを登録しましょう。  
 `#> menu:init` を、次の内容に更新します。
 
 ```mcfunction
@@ -63,7 +63,7 @@ function sketch:api/register_item/normal
 ここでは、`in.isGlobal` に `true` を指定しています。
 
 ## メニューを再設定する動作を作る
-このままではメニューに変更があってもメニューが再設定されないので、メニューが再設定されるようにしましょう。
+このままではメニューに変更があってもメニューが再設定されないので、メニューが再設定されるようにしてみましょう。
 
 ```jsonc
 // #> #sketch:set_menu/chest_minecart
@@ -91,10 +91,10 @@ function sketch:api/register_item/normal
 execute if data storage sketch: callback{id:"main"} run function menu:main/
 ```
 
-再設定するメニューと同じidのメニューを作成するようにしておくことで、メニューに変更があった時に再設定されるようになります。
+再設定時に同じidのメニューを作成することで、メニューに変更があった時に再設定されるようになります。
 
-## メニューを開いてみる
-メニューが完成したので、作ったメニューを開いてみましょう。
+## メニューを表示してみる
+最後に、チェストを開いた時に作ったメニューが表示されるようにしてみましょう。
 
 ```jsonc
 // #> #sketch:handler/on_open/chest_minecart
@@ -122,4 +122,99 @@ execute if data storage sketch: callback{id:"main"} run function menu:main/
 function menu:main/
 ```
 
-チェストを開いた時にメニューを作成することで、メニューを開くことができます。
+チェストを開いた時にメニューを作成することで、開いたチェストにメニューが表示されるようになります。
+
+# メニューに機能を追加する
+ここまででメニューの基本的な動作を作りましたが、このメニューにはまだ機能がありません。  
+インタラクティブなメニューを作る場合は、ここからメニューに機能を追加する必要があります。
+
+## ボタン選択時の動作を作る
+ボタンが選択された場合に "select" と表示されるようにしてみましょう。  
+まずは `#> menu:main/` を、次の内容に更新します。
+
+```mcfunction
+#> menu:main/
+
+item replace block 10000 0 10000 container.0 with minecraft:gray_stained_glass_pane{display:{Name:'""'}}
+data modify storage sketch: in.key set value "f"
+data modify storage sketch: in.listener set value "frame"
+function sketch:api/register_item/button
+
+data modify storage sketch: in.contents append value [f, f, f, f, f, f, f, f, f]
+data modify storage sketch: in.contents append value [f, -, -, -, -, -, -, -, f]
+data modify storage sketch: in.contents append value [f, f, f, f, f, f, f, f, f]
+
+data modify storage sketch: in.id set value "main"
+function sketch:api/build/auto
+```
+
+[`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29) の引数に `in.listener` を追加しました。`in.listener` には、登録するアイテムのイベントリスナーを指定します。  
+この場合ではイベントリスナーに `"frame"` を指定しています。
+
+次に、ボタンを選択した時に呼び出されるファイルを設定します。
+
+```jsonc
+// #> #sketch:handler/on_select/chest_minecart
+{
+    "values": [
+        "menu_manager:handler/on_select"
+    ]
+}
+```
+```jsonc
+// #> #sketch:handler/on_select/ender_chest
+{
+    "values": [
+        "menu_manager:handler/on_select"
+    ]
+}
+```
+
+[`#sketch:handler/on_select/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_select-%28chest_minecart%29) は、プレイヤーがチェスト付きトロッコのメニューでボタンを選択した時に呼び出されるイベントです。  
+[`#sketch:handler/on_select/ender_chest`](https://github.com/rarula/Sketch/wiki/on_select-%28ender_chest%29) は、プレイヤーがエンダーチェストのメニューでボタンを選択した時に呼び出されるイベントです。
+
+```mcfunction
+#> menu_manager:handler/on_select
+
+execute if data storage sketch: callback{id:"main"} if data storage sketch: callback{listener:"frame"} run say select
+```
+
+イベントの戻り値として、選択したボタンのイベントリスナーが返ってくるので、ボタンごとに選択時の動作を作ることができます。
+
+## ボタン選択時に別のメニューを表示する
+ボタンが選択された場合に、別のメニューが表示されるようにしてみましょう。
+
+まずは新しいメニューを作成します。
+
+```mcfunction
+#> menu:sub/
+
+item replace block 10000 0 10000 container.0 with minecraft:light_blue_stained_glass_pane{display:{Name:'""'}}
+data modify storage sketch: in.key set value "f"
+function sketch:api/register_item/button
+
+data modify storage sketch: in.contents append value [f, f, f, f, f, f, f, f, f]
+data modify storage sketch: in.contents append value [f, -, -, -, -, -, -, -, f]
+data modify storage sketch: in.contents append value [f, f, f, f, f, f, f, f, f]
+
+data modify storage sketch: in.id set value "sub"
+function sketch:api/build/auto
+```
+```mcfunction
+#> menu_manager:set_menu
+
+execute if data storage sketch: callback{id:"main"} run function menu:main/
+execute if data storage sketch: callback{id:"sub"} run function menu:sub/
+```
+
+次に、ボタンを選択した時に呼び出されるファイルを設定します。
+
+```mcfunction
+#> menu_manager:handler/on_select
+
+execute if data storage sketch: callback{id:"main"} if data storage sketch: callback{listener:"frame"} run say select
+execute if data storage sketch: callback{id:"main"} if data storage sketch: callback{listener:"frame"} run function menu:sub/
+```
+
+先ほどのボタンを選択した時に、`function menu:sub/` を実行するようにしました。  
+ボタンを選択した時にメニューを作成することで、開いているチェストに作成したメニューが表示されるようになります。
