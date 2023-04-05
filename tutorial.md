@@ -195,7 +195,7 @@ function sketch:api/build/auto
 execute if data storage sketch: callback{id:"main"} if data storage sketch: callback{listener:"frame"} run say select
 ```
 
-イベントの戻り値として選択したボタンのイベントリスナーが返ってくるので、ボタンごとに選択時の動作を作ることができます。
+イベントの戻り値として、選択したボタンのイベントリスナーが返ってくるので、ボタンごとに選択時の動作を作ることができます。
 
 ## ボタン選択時に別のメニューを表示する
 ボタンが選択された場合に、別のメニューを表示するようにしてみましょう。
