@@ -8,6 +8,8 @@
 - [メニューに機能を追加する](#メニューに機能を追加する)
   - [ボタン選択時の動作を作る](#ボタン選択時の動作を作る)
   - [ボタン選択時に別のメニューを表示する](#ボタン選択時に別のメニューを表示する)
+- [その他](#その他)
+  - [メニュー作成時に置き換えられるアイテム](#メニュー作成時に置き換えられるアイテム)
 - [まとめ](#まとめ)
 
 # 概要
@@ -84,9 +86,6 @@ function sketch:api/register_item/normal
     ]
 }
 ```
-
-[`#sketch:set_menu/chest_minecart`](https://github.com/rarula/Sketch/wiki/set_menu-%28chest_minecart%29) は、チェスト付きトロッコにメニューを再設定する時に呼び出されるイベントです。
-
 ```jsonc
 // #> #sketch:set_menu/ender_chest
 {
@@ -96,6 +95,7 @@ function sketch:api/register_item/normal
 }
 ```
 
+[`#sketch:set_menu/chest_minecart`](https://github.com/rarula/Sketch/wiki/set_menu-%28chest_minecart%29) は、チェスト付きトロッコにメニューを再設定する時に呼び出されるイベントです。  
 [`#sketch:set_menu/ender_chest`](https://github.com/rarula/Sketch/wiki/set_menu-%28ender_chest%29) は、エンダーチェストにメニューを再設定する時に呼び出されるイベントです。
 
 ```mcfunction
@@ -104,7 +104,8 @@ function sketch:api/register_item/normal
 execute if data storage sketch: callback{id:"main"} run function menu:main/
 ```
 
-再設定時に同じidのメニューを作成することで、メニューに変更があった時に再設定されるようになります。
+イベントの戻り値として、再設定するメニューのidが返ってきます。
+同じidのメニューを作成することで、メニューに変更があった時に再設定されるようになります。
 
 ## メニューを表示する
 最後に、チェストを開いた時に作ったメニューが表示されるようにしてみましょう。
@@ -117,9 +118,6 @@ execute if data storage sketch: callback{id:"main"} run function menu:main/
     ]
 }
 ```
-
-[`#sketch:handler/on_open/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_open-%28chest_minecart%29) は、プレイヤーがチェスト付きトロッコを開いた時に呼び出されるイベントです。
-
 ```jsonc
 // #> #sketch:handler/on_open/ender_chest
 {
@@ -129,6 +127,7 @@ execute if data storage sketch: callback{id:"main"} run function menu:main/
 }
 ```
 
+[`#sketch:handler/on_open/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_open-%28chest_minecart%29) は、プレイヤーがチェスト付きトロッコを開いた時に呼び出されるイベントです。  
 [`#sketch:handler/on_open/ender_chest`](https://github.com/rarula/Sketch/wiki/on_open-%28ender_chest%29) は、プレイヤーがエンダーチェストを開いた時に呼び出されるイベントです。
 
 ```mcfunction
@@ -176,9 +175,6 @@ function sketch:api/build/auto
     ]
 }
 ```
-
-[`#sketch:handler/on_select/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_select-%28chest_minecart%29) は、プレイヤーがチェスト付きトロッコのメニューでボタンを選択した時に呼び出されるイベントです。
-
 ```jsonc
 // #> #sketch:handler/on_select/ender_chest
 {
@@ -188,6 +184,7 @@ function sketch:api/build/auto
 }
 ```
 
+[`#sketch:handler/on_select/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_select-%28chest_minecart%29) は、プレイヤーがチェスト付きトロッコのメニューでボタンを選択した時に呼び出されるイベントです。  
 [`#sketch:handler/on_select/ender_chest`](https://github.com/rarula/Sketch/wiki/on_select-%28ender_chest%29) は、プレイヤーがエンダーチェストのメニューでボタンを選択した時に呼び出されるイベントです。
 
 ```mcfunction
@@ -235,6 +232,74 @@ execute if data storage sketch: callback{id:"main"} if data storage sketch: call
 
 先ほどのボタンを選択した時に、`function menu:sub/` を実行するようにしました。
 ボタンを選択した時にメニューを作成することで、開いているチェストに作成したメニューが表示されるようになります。
+
+# その他
+## メニュー作成時に置き換えられるアイテム
+条件によって配置するアイテムが変わるような場合、アイテムを仮のものとして登録して、後から置き換えることができます。
+
+クリエイティブモードなら `minecraft:light_blue_stained_glass_pane` 、それ以外なら `minecraft:red_stained_glass_pane` のボタンを作ってみましょう。
+まずは `#> menu:sub/` を、次の内容に更新します。
+
+```mcfunction
+#> menu:sub/
+
+data modify storage sketch: in.key set value "f"
+function sketch:api/register_item/variable
+
+data modify storage sketch: in.contents append value [f, f, f, f, f, f, f, f, f]
+data modify storage sketch: in.contents append value [f, -, -, -, -, -, -, -, f]
+data modify storage sketch: in.contents append value [f, f, f, f, f, f, f, f, f]
+
+data modify storage sketch: in.id set value "sub"
+function sketch:api/build/auto
+```
+
+[`sketch:api/register_item/variable`](https://github.com/rarula/Sketch/wiki/register_item-%28variable%29) は、メニュー作成時に置き換えられるアイテムを登録する関数です。 
+この場合ではアイテムを指定せず、アイテムのキーのみを指定しています。
+
+仮のものとして登録したアイテムは、アイテム配置時に呼び出されるイベントで置き換えるアイテムを指定する必要があります。
+
+```jsonc
+// #> #sketch:set_variable/chest_minecart
+{
+    "values": [
+        "menu_manager:set_variable"
+    ]
+}
+```
+```jsonc
+// #> #sketch:set_variable/ender_chest
+{
+    "values": [
+        "menu_manager:set_variable"
+    ]
+}
+```
+
+[`#sketch:set_variable/chest_minecart`](https://github.com/rarula/Sketch/wiki/set_variable-%28chest_minecart%29) は、チェスト付きトロッコに仮のアイテムを配置する時に呼び出されるイベントです。  
+[`#sketch:set_variable/ender_chest`](https://github.com/rarula/Sketch/wiki/set_variable-%28ender_chest%29) は、エンダーチェストに仮のアイテムを配置する時に呼び出されるイベントです。
+
+```mcfunction
+#> menu_manager:set_variable
+
+execute if data storage sketch: callback{id:"sub"} run function menu:sub/variable
+```
+```mcfunction
+#> menu:sub/variable
+
+execute if entity @a[gamemode=creative, tag=Sketch.Player] run item replace block 10000 0 10000 container.0 with minecraft:light_blue_stained_glass_pane{display:{Name:'""'}}
+execute if entity @a[gamemode=creative, tag=Sketch.Player] run item modify block 10000 0 10000 container.0 sketch:register_item/button
+
+execute if entity @a[gamemode=!creative, tag=Sketch.Player] run item replace block 10000 0 10000 container.0 with minecraft:red_stained_glass_pane{display:{Name:'""'}}
+execute if entity @a[gamemode=!creative, tag=Sketch.Player] run item modify block 10000 0 10000 container.0 sketch:register_item/button
+```
+
+イベントの戻り値として、チェストを開いているプレイヤーには `Sketch.Player` タグが設定されます。  
+ここでは、チェストを開いているプレイヤーのゲームモードによって配置するアイテムが変わるようにしています。
+
+仮のアイテムを配置する際、アイテムの種類を指定するために、次のうちから一つのitem_modifierを適用する必要があります。
+- sketch:register_item/normal (通常のアイテムとして指定)
+- sketch:register_item/button (ボタンとして指定)
 
 # まとめ
 このチュートリアルでは、Sketch でインベントリメニューを構築するための基本的な仕組みについて触れてきました。  
