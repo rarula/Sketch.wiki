@@ -1,6 +1,17 @@
+- [概要](#概要)
+  - [Sketch とは？](#sketch-とは？)
+  - [準備](#準備)
+  - [メニューを作る](#メニューを作る)
+  - [すべての場所から参照できるアイテム](#すべての場所から参照できるアイテム)
+  - [メニューを再設定する動作を作る](#メニューを再設定する動作を作る)
+  - [メニューを表示する](#メニューを表示する)
+- [メニューに機能を追加する](#メニューに機能を追加する)
+  - [ボタン選択時の動作を作る](#ボタン選択時の動作を作る)
+  - [ボタン選択時に別のメニューを表示する](#ボタン選択時に別のメニューを表示する)
+
 # 概要
 ## Sketch とは？
-Sketch は、インベントリメニューを簡単に構築するための mcfunction フレームワークです。  
+Sketch は、インベントリメニューを簡単に構築するための mcfunction フレームワークです。
 インベントリメニューは、Sketch から提供されるAPIやイベントから構築することができます。
 
 ## 準備
@@ -31,18 +42,17 @@ data modify storage sketch: in.id set value "main"
 function sketch:api/build/auto
 ```
 
-[`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29) は、アイテムをボタンとして登録する関数です。  
+[`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29) は、アイテムをボタンとして登録する関数です。
 この場合では、アイテムに `minecraft:gray_stained_glass_pane` 、アイテムのキーに `"f"` を指定しています。
 
-[`sketch:api/build/auto`](https://github.com/rarula/Sketch/wiki/build-%28auto%29) は、実行者のプレイヤーが開いている チェスト付きトロッコ・エンダーチェスト にメニューを作成する関数です。  
+[`sketch:api/build/auto`](https://github.com/rarula/Sketch/wiki/build-%28auto%29) は、実行者のプレイヤーが開いている チェスト付きトロッコ・エンダーチェスト にメニューを作成する関数です。
 この場合では、メニューのidに `"main"` を指定しています。
 
-メニューの内容を指定する際、Sketch では配列によってチェストを視覚的に表現することができます。  
+メニューの内容を指定する際、Sketch では配列によってチェストを視覚的に表現することができます。
 ここでは、先ほど登録したキー `"f"` と、未登録のキー `"-"` が指定されています。
 
-
 ## すべての場所から参照できるアイテム
-このままではメニューが不完全なので、未登録のキーを登録しましょう。  
+このままではメニューが不完全なので、未登録のキーを登録しましょう。
 `#> menu:init` を、次の内容に更新します。
 
 ```mcfunction
@@ -56,10 +66,10 @@ data modify storage sketch: in.isGlobal set value true
 function sketch:api/register_item/normal
 ```
 
-[`sketch:api/register_item/normal`](https://github.com/rarula/Sketch/wiki/register_item-%28normal%29) は、アイテムを通常のまま登録する関数です。  
+[`sketch:api/register_item/normal`](https://github.com/rarula/Sketch/wiki/register_item-%28normal%29) は、アイテムを通常のまま登録する関数です。
 この場合では、アイテムに `minecraft:air` 、アイテムのキーに `"-"` を指定しています。
 
-すべてのメニューの作成に使われるような汎用的なアイテムには、`in.isGlobal` を指定することで、どの場所からでも参照することができます。  
+すべてのメニューの作成に使われるような汎用的なアイテムには、`in.isGlobal` を指定することで、どの場所からでも参照することができます。
 ここでは、`in.isGlobal` に `true` を指定しています。
 
 ## メニューを再設定する動作を作る
@@ -73,6 +83,9 @@ function sketch:api/register_item/normal
     ]
 }
 ```
+
+[`#sketch:set_menu/chest_minecart`](https://github.com/rarula/Sketch/wiki/set_menu-%28chest_minecart%29) は、チェスト付きトロッコにメニューを再設定する時に呼び出されるイベントです。
+
 ```jsonc
 // #> #sketch:set_menu/ender_chest
 {
@@ -82,7 +95,6 @@ function sketch:api/register_item/normal
 }
 ```
 
-[`#sketch:set_menu/chest_minecart`](https://github.com/rarula/Sketch/wiki/set_menu-%28chest_minecart%29) は、チェスト付きトロッコにメニューを再設定する時に呼び出されるイベントです。  
 [`#sketch:set_menu/ender_chest`](https://github.com/rarula/Sketch/wiki/set_menu-%28ender_chest%29) は、エンダーチェストにメニューを再設定する時に呼び出されるイベントです。
 
 ```mcfunction
@@ -93,7 +105,7 @@ execute if data storage sketch: callback{id:"main"} run function menu:main/
 
 再設定時に同じidのメニューを作成することで、メニューに変更があった時に再設定されるようになります。
 
-## メニューを表示してみる
+## メニューを表示する
 最後に、チェストを開いた時に作ったメニューが表示されるようにしてみましょう。
 
 ```jsonc
@@ -104,6 +116,9 @@ execute if data storage sketch: callback{id:"main"} run function menu:main/
     ]
 }
 ```
+
+[`#sketch:handler/on_open/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_open-%28chest_minecart%29) は、プレイヤーがチェスト付きトロッコを開いた時に呼び出されるイベントです。
+
 ```jsonc
 // #> #sketch:handler/on_open/ender_chest
 {
@@ -113,7 +128,6 @@ execute if data storage sketch: callback{id:"main"} run function menu:main/
 }
 ```
 
-[`#sketch:handler/on_open/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_open-%28chest_minecart%29) は、プレイヤーがチェスト付きトロッコを開いた時に呼び出されるイベントです。  
 [`#sketch:handler/on_open/ender_chest`](https://github.com/rarula/Sketch/wiki/on_open-%28ender_chest%29) は、プレイヤーがエンダーチェストを開いた時に呼び出されるイベントです。
 
 ```mcfunction
@@ -125,11 +139,11 @@ function menu:main/
 チェストを開いた時にメニューを作成することで、開いたチェストにメニューが表示されるようになります。
 
 # メニューに機能を追加する
-ここまででメニューの基本的な動作を作りましたが、このメニューにはまだ機能がありません。  
+ここまででメニューの基本的な動作を作りましたが、このメニューにはまだ機能がありません。
 インタラクティブなメニューを作る場合は、ここからメニューに機能を追加する必要があります。
 
 ## ボタン選択時の動作を作る
-ボタンが選択された場合に "select" と表示されるようにしてみましょう。  
+ボタンが選択された場合に "select" と表示されるようにしてみましょう。
 まずは `#> menu:main/` を、次の内容に更新します。
 
 ```mcfunction
@@ -148,7 +162,7 @@ data modify storage sketch: in.id set value "main"
 function sketch:api/build/auto
 ```
 
-[`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29) の引数に `in.listener` を追加しました。`in.listener` には、登録するアイテムのイベントリスナーを指定します。  
+[`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29) の引数に `in.listener` を追加しました。`in.listener` には、登録するアイテムのイベントリスナーを指定します。
 この場合ではイベントリスナーに `"frame"` を指定しています。
 
 次に、ボタンを選択した時に呼び出されるファイルを設定します。
@@ -161,6 +175,9 @@ function sketch:api/build/auto
     ]
 }
 ```
+
+[`#sketch:handler/on_select/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_select-%28chest_minecart%29) は、プレイヤーがチェスト付きトロッコのメニューでボタンを選択した時に呼び出されるイベントです。
+
 ```jsonc
 // #> #sketch:handler/on_select/ender_chest
 {
@@ -170,7 +187,6 @@ function sketch:api/build/auto
 }
 ```
 
-[`#sketch:handler/on_select/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_select-%28chest_minecart%29) は、プレイヤーがチェスト付きトロッコのメニューでボタンを選択した時に呼び出されるイベントです。  
 [`#sketch:handler/on_select/ender_chest`](https://github.com/rarula/Sketch/wiki/on_select-%28ender_chest%29) は、プレイヤーがエンダーチェストのメニューでボタンを選択した時に呼び出されるイベントです。
 
 ```mcfunction
@@ -182,7 +198,7 @@ execute if data storage sketch: callback{id:"main"} if data storage sketch: call
 イベントの戻り値として、選択したボタンのイベントリスナーが返ってくるので、ボタンごとに選択時の動作を作ることができます。
 
 ## ボタン選択時に別のメニューを表示する
-ボタンが選択された場合に、別のメニューが表示されるようにしてみましょう。
+ボタンが選択された場合に、別のメニューを表示するようにしてみましょう。
 
 まずは新しいメニューを作成します。
 
@@ -216,5 +232,5 @@ execute if data storage sketch: callback{id:"main"} if data storage sketch: call
 execute if data storage sketch: callback{id:"main"} if data storage sketch: callback{listener:"frame"} run function menu:sub/
 ```
 
-先ほどのボタンを選択した時に、`function menu:sub/` を実行するようにしました。  
+先ほどのボタンを選択した時に、`function menu:sub/` を実行するようにしました。
 ボタンを選択した時にメニューを作成することで、開いているチェストに作成したメニューが表示されるようになります。
