@@ -254,7 +254,7 @@ data modify storage sketch: in.id set value "sub"
 function sketch:api/build/auto
 ```
 
-[`sketch:api/register_item/variable`](https://github.com/rarula/Sketch/wiki/register_item-%28variable%29) は、メニュー作成時に置き換えられるアイテムを登録する関数です。 
+[`sketch:api/register_item/variable`](https://github.com/rarula/Sketch/wiki/register_item-%28variable%29) は、アイテムを仮のものとして登録する関数です。 
 この場合ではアイテムを指定せず、アイテムのキーのみを指定しています。
 
 仮のものとして登録したアイテムは、アイテム配置時に呼び出されるイベントで置き換えるアイテムを指定する必要があります。
