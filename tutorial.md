@@ -110,6 +110,16 @@ execute if data storage sketch: callback{id:"main"} run function menu:main/
 ## メニューを表示する
 最後に、チェストを開いた時に作ったメニューが表示されるようにしてみましょう。
 
+チェスト付きトロッコにメニューを表示する場合、あらかじめチェスト付きトロッコを登録しておく必要があります。
+
+```mcfunction
+execute summon minecraft:chest_minecart run function sketch:api/register_chest_minecart
+```
+
+[`sketch:api/register_chest_minecart`](https://github.com/rarula/Sketch/wiki/register_chest_minecart) は、実行者のチェスト付きトロッコを登録する関数です。
+
+
+
 ```jsonc
 // #> #sketch:handler/on_open/chest_minecart
 {
@@ -127,7 +137,7 @@ execute if data storage sketch: callback{id:"main"} run function menu:main/
 }
 ```
 
-[`#sketch:handler/on_open/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_open-%28chest_minecart%29) は、プレイヤーがチェスト付きトロッコを開いた時に呼び出されるイベントです。  
+[`#sketch:handler/on_open/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_open-%28chest_minecart%29) は、プレイヤーが登録済みのチェスト付きトロッコを開いた時に呼び出されるイベントです。  
 [`#sketch:handler/on_open/ender_chest`](https://github.com/rarula/Sketch/wiki/on_open-%28ender_chest%29) は、プレイヤーがエンダーチェストを開いた時に呼び出されるイベントです。
 
 ```mcfunction
@@ -303,4 +313,4 @@ execute if entity @a[gamemode=!creative, tag=Sketch.Player] run item modify bloc
 
 # まとめ
 このチュートリアルでは、Sketch でインベントリメニューを構築するための基本的な仕組みについて触れてきました。  
-チュートリアルでは説明されていないAPIやイベントなどを含んだ完全な説明は、こちらを参照してください。
+チュートリアルでは説明されていないAPIやイベントなどの詳細を含んだ完全な説明は、こちらを参照してください。
