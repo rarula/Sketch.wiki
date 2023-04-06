@@ -1,8 +1,8 @@
-チェスト付きトロッコにvariableを配置する時に呼び出されます
+チェスト付きトロッコに仮のアイテムを配置する時に呼び出されます
 
 配置するアイテムには、次のうちから一つのitem_modifierを適用する必要があります
-- sketch:register_item/normal
-- sketch:register_item/button
+- sketch:register_item/normal (通常のアイテムとして指定)
+- sketch:register_item/button (ボタンとして指定)
 
 ### 引数
 | 座標 | スロット | 説明 |
@@ -27,7 +27,7 @@
 ### 実行コンテキスト
 | as | at |
 | :- | :- |
-| variableが配置されるチェスト付きトロッコ | variableが配置されるチェスト付きトロッコ |
+| 仮のアイテムが配置されるチェスト付きトロッコ | 仮のアイテムが配置されるチェスト付きトロッコ |
 
 ### 例
 ```jsonc
