@@ -42,7 +42,7 @@
 ## イベント
 ### [#sketch:handler/on_close/chest_minecart](https://github.com/rarula/Sketch/wiki/on_close-%28chest_minecart%29)
 
-プレイヤーがチェスト付きトロッコを閉じた時に呼び出されます
+プレイヤーが登録済みのチェスト付きトロッコを閉じた時に呼び出されます
 
 ### [#sketch:handler/on_close/ender_chest](https://github.com/rarula/Sketch/wiki/on_close-%28ender_chest%29)
 
@@ -50,7 +50,7 @@
 
 ### [#sketch:handler/on_open/chest_minecart](https://github.com/rarula/Sketch/wiki/on_open-%28chest_minecart%29)
 
-プレイヤーがチェスト付きトロッコを開いた時に呼び出されます
+プレイヤーが登録済みのチェスト付きトロッコを開いた時に呼び出されます
 
 ### [#sketch:handler/on_open/ender_chest](https://github.com/rarula/Sketch/wiki/on_open-%28ender_chest%29)
 
