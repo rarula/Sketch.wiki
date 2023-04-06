@@ -48,7 +48,7 @@ function sketch:api/build/auto
 [`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29) は、アイテムをボタンとして登録する関数です。  
 この場合では、アイテムに `minecraft:gray_stained_glass_pane` 、 アイテムのキーに `"f"` を指定しています。
 
-[`sketch:api/build/auto`](https://github.com/rarula/Sketch/wiki/build-%28auto%29) は、実行者のプレイヤーが開いている チェスト付きトロッコ・エンダーチェスト にメニューを作成する関数です。
+[`sketch:api/build/auto`](https://github.com/rarula/Sketch/wiki/build-%28auto%29) は、実行者のプレイヤーが開いている チェスト付きトロッコ または エンダーチェスト にメニューを作成する関数です。
 この場合では、メニューのidに `"main"` を指定しています。
 
 メニューの内容を指定する際、Sketch では配列によってチェストを視覚的に表現することができます。
