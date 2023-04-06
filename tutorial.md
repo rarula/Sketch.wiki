@@ -313,4 +313,4 @@ execute if entity @a[gamemode=!creative, tag=Sketch.Player] run item modify bloc
 
 # まとめ
 このチュートリアルでは、Sketch でインベントリメニューを構築するための基本的な仕組みについて触れてきました。  
-チュートリアルでは説明されていないAPIやイベントなどの詳細を含んだ完全な説明は、こちらを参照してください。
+チュートリアルでは説明されていないAPIやイベントなどの詳細を含んだ完全な説明は、[こちら](https://github.com/rarula/Sketch/wiki)を参照してください。
