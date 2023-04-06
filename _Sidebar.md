@@ -1,4 +1,5 @@
 - [[Home]]
+- [[Tutorial]]
 - API
   - [[register_item (normal)]]
   - [[register_item (button)]]
