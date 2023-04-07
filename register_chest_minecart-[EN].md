@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/register_chest_minecart) | English
+<br><br/>
+
 Register the executor (Minecart with Chest)
 
 ### Run
