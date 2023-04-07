@@ -1,7 +1,7 @@
 [日本語](https://github.com/rarula/Sketch/wiki/on_open-(ender_chest)) | English
 <br><br/>
 
-Called when a player opens the Ender Chest.
+Called when a player opens the Ender Chest
 
 ### Execution context
 | as | at |
