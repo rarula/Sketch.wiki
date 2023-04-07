@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/set_variable-(chest_minecart)-%5BEN%5D)
+<br><br/>
+
 チェスト付きトロッコに仮のアイテムを配置する時に呼び出されます
 
 配置するアイテムには、次のうちから一つのitem_modifierを適用する必要があります
