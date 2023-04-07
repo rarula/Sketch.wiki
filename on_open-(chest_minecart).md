@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/on_open-(chest_minecart)-%5BEN%5D)
+<br><br/>
+
 プレイヤーが登録済みのチェスト付きトロッコを開いた時に呼び出されます
 
 ### 戻り値
