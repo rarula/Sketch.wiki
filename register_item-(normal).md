@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/register_item-(normal)-%5BEN%5D)
+<br><br/>
+
 アイテムを通常のまま登録します
 
 ### 呼び出し
