@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/on_select-(chest_minecart)) | English
+<br><br/>
+
 Called when a player selects a button in the Minecart with Chest menu
 
 ### Return value
