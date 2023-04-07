@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/unregister_item) | English
+<br><br/>
+
 Unregister items that can be referenced from all locations
 
 ### Run
