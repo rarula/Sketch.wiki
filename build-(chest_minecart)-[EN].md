@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/build-(chest_minecart)) | English
+<br><br/>
+
 Create a menu in the executor's inventory
 
 ### Run
