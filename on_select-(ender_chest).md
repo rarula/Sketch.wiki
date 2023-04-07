@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/on_select-(ender_chest)-%5BEN%5D)
+<br><br/>
+
 プレイヤーがエンダーチェストのメニューでボタンを選択した時に呼び出されます
 
 ### 戻り値
