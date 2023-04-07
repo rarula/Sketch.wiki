@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/setup-%5BEN%5D)
+<br><br/>
+
 実行地点のディメンションで Sketch を正常に動作させるためのセットアップを行います
 
 ### 呼び出し
