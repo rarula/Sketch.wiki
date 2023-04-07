@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/register_item-(variable)-%5BEN%5D)
+<br><br/>
+
 アイテムを仮のものとして登録します
 
 ### 呼び出し
