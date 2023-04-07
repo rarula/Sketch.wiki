@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/on_close-(chest_minecart)) | English
+<br><br/>
+
 Called when a player closes a registered Minecart with Chest
 
 ### Return value
