@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/build-(chest_minecart)-%5BEN%5D)
+<br><br/>
+
 実行者のチェスト付きトロッコにメニューを作成します
 
 ### 呼び出し
