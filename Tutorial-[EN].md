@@ -28,7 +28,7 @@ To begin, let's prepare to create a menu.
 execute in minecraft:overworld run function sketch:api/setup
 ```
 
-[`sketch:api/setup`](https://github.com/rarula/Sketch/wiki/setup) is a function that sets up Sketch to work properly in the dimension of the execution point.
+[`sketch:api/setup`](https://github.com/rarula/Sketch/wiki/setup-%5BEN%5D) is a function that sets up Sketch to work properly in the dimension of the execution point.
 
 ## Create a menu
 Now that the setup is complete, let's create a simple menu.
@@ -48,9 +48,9 @@ data modify storage sketch: in.id set value "main"
 function sketch:api/build/auto
 ```
 
-[`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29) is a function that registers an item as a button. In this case, the item is `minecraft:gray_stained_glass_pane` and the item key is `"f"`.
+[`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29-%5BEN%5D) is a function that registers an item as a button. In this case, the item is `minecraft:gray_stained_glass_pane` and the item key is `"f"`.
 
-[`sketch:api/build/auto`](https://github.com/rarula/Sketch/wiki/build-%28auto%29) is a function that creates a menu in the executor player's open Minecart with Chest or Ender Chest.
+[`sketch:api/build/auto`](https://github.com/rarula/Sketch/wiki/build-%28auto%29-%5BEN%5D) is a function that creates a menu in the executor player's open Minecart with Chest or Ender Chest.
 In this case, `"main"` is specified as the menu id.
 
 When specifying the contents of a menu, Sketch provides a visual representation of the chest by means of an array.
@@ -71,7 +71,7 @@ data modify storage sketch: in.isGlobal set value true
 function sketch:api/register_item/normal
 ```
 
-[`sketch:api/register_item/normal`](https://github.com/rarula/Sketch/wiki/register_item-%28normal%29) is a function that registers items as normal.  
+[`sketch:api/register_item/normal`](https://github.com/rarula/Sketch/wiki/register_item-%28normal%29-%5BEN%5D) is a function that registers items as normal.  
 In this case, the item is `minecraft:air` and the item key is `"-"`.
 
 Generic items, such as those used to create all menus, can be referenced from any location by specifying `in.isGlobal`.
@@ -98,8 +98,8 @@ Let's try to make the menu reconfigure itself.
 }
 ```
 
-[`#sketch:set_menu/chest_minecart`](https://github.com/rarula/Sketch/wiki/set_menu-%28chest_minecart%29) is the event called when the menu is reconfigured for Minecart with Chest.  
-[`#sketch:set_menu/ender_chest`](https://github.com/rarula/Sketch/wiki/set_menu-%28ender_chest%29) is the event called when the menu is reconfigured for Ender Chest.
+[`#sketch:set_menu/chest_minecart`](https://github.com/rarula/Sketch/wiki/set_menu-%28chest_minecart%29-%5BEN%5D) is the event called when the menu is reconfigured for Minecart with Chest.  
+[`#sketch:set_menu/ender_chest`](https://github.com/rarula/Sketch/wiki/set_menu-%28ender_chest%29-%5BEN%5D) is the event called when the menu is reconfigured for Ender Chest.
 
 ```mcfunction
 #> menu_manager:set_menu
@@ -119,7 +119,7 @@ Minecart with Chest must be registered in advance to display the menu on Minecar
 execute summon minecraft:chest_minecart run function sketch:api/register_chest_minecart
 ```
 
-[`sketch:api/register_chest_minecart`](https://github.com/rarula/Sketch/wiki/register_chest_minecart) is a function that registers the executor Minecart with Chest.
+[`sketch:api/register_chest_minecart`](https://github.com/rarula/Sketch/wiki/register_chest_minecart-%5BEN%5D) is a function that registers the executor Minecart with Chest.
 
 ```jsonc
 // #> #sketch:handler/on_open/chest_minecart
@@ -138,8 +138,8 @@ execute summon minecraft:chest_minecart run function sketch:api/register_chest_m
 }
 ```
 
-[`#sketch:handler/on_open/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_open-%28chest_minecart%29) is an event called when a player opens a registered Minecart with Chest.  
-[`#sketch:handler/on_open/ender_chest`](https://github.com/rarula/Sketch/wiki/on_open-%28ender_chest%29) is an event called when the player opens the Ender Chest.
+[`#sketch:handler/on_open/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_open-%28chest_minecart%29-%5BEN%5D) is an event called when a player opens a registered Minecart with Chest.  
+[`#sketch:handler/on_open/ender_chest`](https://github.com/rarula/Sketch/wiki/on_open-%28ender_chest%29-%5BEN%5D) is an event called when the player opens the Ender Chest.
 
 ```mcfunction
 #> menu_manager:handler/on_open
@@ -173,7 +173,7 @@ data modify storage sketch: in.id set value "main"
 function sketch:api/build/auto
 ```
 
-Added `in.listener` argument to [`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29).
+Added `in.listener` argument to [`sketch:api/register_item/button`](https://github.com/rarula/Sketch/wiki/register_item-%28button%29-%5BEN%5D).
 In `in.listener`, specify the event listener for the item to be registered.
 In this case, `"frame"` is specified as the event listener.
 
@@ -196,8 +196,8 @@ Next, set the file to be called when the button is selected.
 }
 ```
 
-[`#sketch:handler/on_select/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_select-%28chest_minecart%29) is the event called when the player selects a button in the Minecart with Chest menu.  
-[`#sketch:handler/on_select/ender_chest`](https://github.com/rarula/Sketch/wiki/on_select-%28ender_chest%29) is an event called when the player selects a button in the Ender Chest menu.
+[`#sketch:handler/on_select/chest_minecart`](https://github.com/rarula/Sketch/wiki/on_select-%28chest_minecart%29-%5BEN%5D) is the event called when the player selects a button in the Minecart with Chest menu.  
+[`#sketch:handler/on_select/ender_chest`](https://github.com/rarula/Sketch/wiki/on_select-%28ender_chest%29-%5BEN%5D) is an event called when the player selects a button in the Ender Chest menu.
 
 ```mcfunction
 #> menu_manager:handler/on_select
@@ -266,7 +266,7 @@ data modify storage sketch: in.id set value "sub"
 function sketch:api/build/auto
 ```
 
-[`sketch:api/register_item/variable`](https://github.com/rarula/Sketch/wiki/register_item-%28variable%29) is a function that registers an item as temporary. 
+[`sketch:api/register_item/variable`](https://github.com/rarula/Sketch/wiki/register_item-%28variable%29-%5BEN%5D) is a function that registers an item as temporary. 
 In this case, the item is not specified, only the key of the item.
 
 Items registered as temporary must be replaced by an event called when the item is placed.
@@ -288,8 +288,8 @@ Items registered as temporary must be replaced by an event called when the item 
 }
 ```
 
-[`#sketch:set_variable/chest_minecart`](https://github.com/rarula/Sketch/wiki/set_variable-%28chest_minecart%29) は、is the event called when a temporary item is placed in the Minecart with Chest.  
-[`#sketch:set_variable/ender_chest`](https://github.com/rarula/Sketch/wiki/set_variable-%28ender_chest%29) is the event called when a temporary item is placed in the Ender Chest.
+[`#sketch:set_variable/chest_minecart`](https://github.com/rarula/Sketch/wiki/set_variable-%28chest_minecart%29-%5BEN%5D) is the event called when a temporary item is placed in the Minecart with Chest.  
+[`#sketch:set_variable/ender_chest`](https://github.com/rarula/Sketch/wiki/set_variable-%28ender_chest%29-%5BEN%5D) is the event called when a temporary item is placed in the Ender Chest.
 
 ```mcfunction
 #> menu_manager:set_variable
