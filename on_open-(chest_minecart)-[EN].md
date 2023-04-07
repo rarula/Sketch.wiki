@@ -1,7 +1,7 @@
 [日本語](https://github.com/rarula/Sketch/wiki/on_open-(chest_minecart)) | English
 <br><br/>
 
-Called when a player opens a registered Minecart with Chest.
+Called when a player opens a registered Minecart with Chest
 
 ### Return value
 | Entity | Description |
