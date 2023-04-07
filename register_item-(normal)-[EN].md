@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/register_item-(normal)) | English
+<br><br/>
+
 Register the item as normal
 
 ### Run
