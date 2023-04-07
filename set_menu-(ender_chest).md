@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/set_menu-(ender_chest)-%5BEN%5D)
+<br><br/>
+
 エンダーチェストにメニューを再設定する時に呼び出されます
 
 ### 戻り値
