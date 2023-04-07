@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/on_close-(ender_chest)) | English
+<br><br/>
+
 Called when a player closes the Ender Chest
 
 ### Return value
