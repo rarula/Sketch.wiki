@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/on_select-(ender_chest)) | English
+<br><br/>
+
 Called when a player selects a button in the Ender Chest menu
 
 ### Return value
