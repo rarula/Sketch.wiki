@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/set_menu) | English
+<br><br/>
+
 If the executor player has Minecart with Chest or Ender Chest open, it will be reconfigured in the specified menu
 
 ### Run
