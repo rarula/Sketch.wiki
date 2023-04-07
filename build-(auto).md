@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/build-(auto)-%5BEN%5D)
+<br><br/>
+
 実行者のプレイヤーが開いている チェスト付きトロッコ または エンダーチェスト にメニューを作成します
 
 ### 呼び出し
