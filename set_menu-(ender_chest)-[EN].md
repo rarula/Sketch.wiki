@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/set_menu-(ender_chest)) | English
+<br><br/>
+
 Called when the menu is reconfigured to Ender Chest
 
 ### Return value
