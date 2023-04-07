@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/build-(ender_chest)-%5BEN%5D)
+<br><br/>
+
 実行者のエンダーチェストにメニューを作成します
 
 ### 呼び出し
