@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/register_item-(button)) | English
+<br><br/>
+
 Register an item as a button
 
 ### Run
