@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/register_item-(variable)) | English
+<br><br/>
+
 Register an item as temporary
 
 ### Run
