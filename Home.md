@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/Home-%5BEN%5D)
+<br><br/>
+
 ## API
 ### [register_item/normal](https://github.com/rarula/Sketch/wiki/register_item-%28normal%29)
 
