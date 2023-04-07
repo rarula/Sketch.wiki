@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/Tutorial) | English
+<br><br/>
+
 - [Overview](#overview)
   - [What is Sketch?](#what-is-sketch)
   - [Preparation](#preparation)
@@ -205,7 +208,7 @@ execute if data storage sketch: callback{id:"main"} if data storage sketch: call
 The event listener for the selected button is returned as the return value of the event, so you can create behavior for each button when it is selected.
 
 ## Display another menu
-Let's try to display a different menu when a button is selected.
+Let's display another menu when a button is selected.
 
 First, create a new menu.
 
