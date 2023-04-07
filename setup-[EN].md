@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/setup) | English
+<br><br/>
+
 Set up Sketch to work properly in the dimension of the execution point
 
 ### Run
