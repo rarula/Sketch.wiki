@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/set_variable-(chest_minecart)) | English
+<br><br/>
+
 Called when placing a temporary item in the Minecart with Chest
 
 One of the following item_modifiers must be applied to the item to be placed
