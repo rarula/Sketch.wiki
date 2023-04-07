@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/Tutorial-%5BEN%5D)
+<br><br/>
+
 - [概要](#概要)
   - [Sketch とは？](#sketch-とは)
   - [準備](#準備)
