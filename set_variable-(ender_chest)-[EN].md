@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/set_variable-(ender_chest)) | English
+<br><br/>
+
 Called when placing a temporary item in the Ender Chest
 
 One of the following item_modifiers must be applied to the item to be placed
