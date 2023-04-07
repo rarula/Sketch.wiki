@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/set_menu-(chest_minecart)) | English
+<br><br/>
+
 Called when the menu is reconfigured to Minecart with Chest
 
 ### Return value
