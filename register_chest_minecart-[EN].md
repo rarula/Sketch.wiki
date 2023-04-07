@@ -1,4 +1,4 @@
-Register the executor Minecart with Chest
+Register the executor (Minecart with Chest)
 
 ### Run
 ```mcfunction
