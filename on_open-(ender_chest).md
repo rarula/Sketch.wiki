@@ -1,11 +1,11 @@
-Called when a player opens the Ender Chest.
+プレイヤーがエンダーチェストを開いた時に呼び出されます
 
-### Execution context
+### 実行コンテキスト
 | as | at |
 | :- | :- |
-| Player who opened Ender Chest | Player who opened Ender Chest |
+| エンダーチェストを開いたプレイヤー | エンダーチェストを開いたプレイヤー |
 
-### Example
+### 例
 ```jsonc
 // #> #sketch:handler/on_open/ender_chest
 {
@@ -16,6 +16,5 @@ Called when a player opens the Ender Chest.
 ```
 ```mcfunction
 #> menu_manager:handler/on_open
-
 say on_open
 ```
