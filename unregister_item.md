@@ -1,3 +1,6 @@
+日本語 | [English](https://github.com/rarula/Sketch/wiki/unregister_item-%5BEN%5D)
+<br><br/>
+
 すべての場所から参照可能なアイテムの登録を解除します
 
 ### 呼び出し
