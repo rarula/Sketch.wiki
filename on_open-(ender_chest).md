@@ -1,11 +1,11 @@
-プレイヤーがエンダーチェストを開いた時に呼び出されます
+Called when a player opens the Ender Chest.
 
-### 実行コンテキスト
+### Execution context
 | as | at |
 | :- | :- |
-| エンダーチェストを開いたプレイヤー | エンダーチェストを開いたプレイヤー |
+| Player who opened Ender Chest | Player who opened Ender Chest |
 
-### 例
+### Example
 ```jsonc
 // #> #sketch:handler/on_open/ender_chest
 {
