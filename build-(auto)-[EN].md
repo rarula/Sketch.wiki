@@ -1,3 +1,6 @@
+[日本語](https://github.com/rarula/Sketch/wiki/build-(auto)) | English
+<br><br/>
+
 Create a menu in the Minecart with Chest or Ender Chest opened by the executing player
 
 ### Run
